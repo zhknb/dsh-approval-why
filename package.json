@@ -1,9 +1,12 @@
 {
   "name": "dsh-approval-why",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "description": "Adds a Chinese \"why does this need escalation?\" explainer to DSH sandbox-permission approval cards: the permission requested, the risk, what refusal means, and why this particular call is out of bounds.",
   "type": "module",
   "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -36,6 +39,9 @@
         "@deepseek-ai/dsh-client-ui-conversation",
         "@deepseek-ai/dsh-client-ui-approval"
       ]
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.4.0-0"
     }
   },
   "repository": {

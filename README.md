@@ -48,6 +48,7 @@
 
 ## 兼容性
 
+- 宿主版本：**DSH `>=0.2.2-rc.5 <0.4.0-0`**（`package.json` 的 `engines.dsh`，同时保留 `dsh.compatibility.dsh`；已在 DSH `0.3.0-rc.2` 上核验 `conversation.composer` chain、`PendingApproval` 字段和 `renderFactorySlot` 接口未变）。
 - 客户端平台：`web`（DSH 桌面端 / 网页端）。
 - 依赖（peer，由宿主提供，不随包安装）：`@deepseek-ai/dsh-client-ui-conversation`、`@deepseek-ai/dsh-client-ui-approval`。
 - 无构建步骤：纯 ESM + `React.createElement`，React 18 由宿主提供。
@@ -67,8 +68,8 @@
 
 三种方式任选，都用 `plugin_manager` 的 `install_bundle`（此操作会请求一次审批）：
 
-1. **tarball**：`target` 填 `dist/dsh-approval-why-1.0.8.tgz` 的绝对路径（推荐，单文件）。
-2. **zip**：解压 `dist/dsh-approval-why-1.0.8.zip`，`target` 填解压出的目录绝对路径。
+1. **tarball**：`target` 填 `dist/dsh-approval-why-1.1.0.tgz` 的绝对路径（推荐，单文件）。
+2. **zip**：解压 `dist/dsh-approval-why-1.1.0.zip`，`target` 填解压出的目录绝对路径。
 3. **目录**：`target` 填源码目录绝对路径（目录里要有 `package.json`）。
 
 `dist/安装说明.md` 是给最终用户的中文快速上手（含 ACP 文字规则片段）。
@@ -91,6 +92,8 @@
 
 ## 版本记录
 
+- `1.1.0`：下界从 `>=0.2.2-rc.1` 提升到 `>=0.2.2-rc.5`，并适配 DSH `0.3.0-rc.2`：核验审批卡所用接口未变，兼容范围放宽为 `>=0.2.2-rc.5 <0.4.0-0`（`engines.dsh` + `dsh.compatibility.dsh`）；源码从已安装的 1.0.9 副本同步回工作区，无功能改动。
+- `1.0.9`：在 `package.json` 里声明宿主版本要求 `dsh.compatibility.dsh = >=0.2.2-rc.1 <0.3.0-0`（插件市场安装时会据此拦截不兼容的宿主），无功能改动。
 - `1.0.8`：重写 README 与插件页简介，按 1.0.7 的实际表现描述（无功能改动）。
 - `1.0.7`：原文块按「需要的权限 / 风险 / 不授权」分段显示；模型理由里已经写了风险与拒绝后果时，不再重复渲染插件生成的那两行。
 - `1.0.6`：对齐修复——按钮行、风险/不授权两行、原文块都与审批卡同宽居中（此前贴在窗口左缘）。
